@@ -9,7 +9,7 @@ Entdeckungsraum für Pflanzenwissen
     </div>
     <div class="card-deck mt-3 text-center">
         <?php $this->print_link("courses", "Programm"); ?>
-        <?php $this->print_link("packets", "Pflanzenp&auml;ckli"); ?>
+        <?php $this->print_link("diary", "Naturtagebuch"); ?>
         <div class="w-100 d-none d-sm-block d-lg-none"><!-- wrap every 2 on sm--></div>
         <?php $this->print_link("impressions", "Impressionen"); ?>
         <div class="w-100 d-none d-lg-block"><!-- wrap every 3 on lg--></div>
