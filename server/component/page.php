@@ -64,6 +64,10 @@ class Page {
             require __DIR__ . '/v_js_include.php';
     }
 
+    protected function print_external_link($label, $url) {
+        require __DIR__ . '/v_external_link.php';
+    }
+
     protected function print_page( $cb )
     {
         switch( $this->state ) {
