@@ -6,7 +6,6 @@ require_once "./server/service/newsletterRequest.php";
 require_once "./server/service/pflanzenlaborDbMapper.php";
 require_once "./server/service/globals.php";
 require_once "./server/service/globals_untracked.php";
-require_once "./server/service/check_payment_packet.php";
 require_once "./server/service/check_payment_class.php";
 require_once "./server/service/check_payment_vaucher.php";
 require_once "./server/component/home/home.php";
@@ -22,10 +21,8 @@ require_once "./server/component/me/me.php";
 require_once "./server/component/classes/classes.php";
 require_once "./server/component/class/class.php";
 require_once "./server/component/enroll/enroll_class.php";
-require_once "./server/component/enroll/enroll_packet.php";
 require_once "./server/component/enroll/enroll_vaucher.php";
 require_once "./server/component/payment/payment_class.php";
-require_once "./server/component/payment/payment_packet.php";
 require_once "./server/component/payment/payment_vaucher.php";
 require_once "./server/component/thanks/thanks.php";
 require_once "./server/component/invalid/invalid.php";
@@ -34,9 +31,6 @@ require_once "./server/component/class_closed/class_closed.php";
 require_once "./server/component/pending/pending.php";
 require_once "./server/component/cancel/cancel.php";
 require_once "./server/component/impressions/impressions.php";
-require_once "./server/component/packets/packets.php";
-require_once "./server/component/packets/artists_backlog.php";
-require_once "./server/component/packets_offer/packets_offer.php";
 require_once "./server/component/vauchers/vauchers.php";
 require_once "./server/component/diary/diary.php";
 
@@ -147,35 +141,6 @@ $router->map( 'POST', '/kurse_bezahlung/[i:id]', function( $router, $db, $id ) {
     }
     $page->print_view();
 }, 'payment');
-// Packets Pages
-$router->map( 'GET', '/paeckli', function( $router, $db ) {
-    $page = new Packets( $router, $db );
-    $page->print_view();
-}, 'packets');
-$router->map( 'GET', '/paeckli_kuenstler', function( $router, $db ) {
-    $page = new ArtistsBacklog( $router, $db );
-    $page->print_view();
-}, 'packets_backlog');
-$router->map( 'GET', '/paeckli_angebot', function( $router, $db ) {
-    $page = new PacketsOffer( $router, $db );
-    $page->print_view();
-}, 'packets_offer');
-$router->map( 'GET', '/paeckli_anmeldung/[i:id]', function( $router, $db, $id ) {
-    $page = new EnrollPacket( $router, $db, intval($id) );
-    $page->print_view();
-}, 'packets_enroll');
-$router->map( 'POST', '/paeckli_bezahlung/[i:id]', function( $router, $db, $id ) {
-    $request = new NewsletterRequest();
-    $page = new PaymentPacket( $router, $db, $request, intval( $id ) );
-    if( isset($_POST['contact_me_by_fax_only'])
-        && $_POST['contact_me_by_fax_only'] === ""
-        && $page->is_state_ok() )
-    {
-        $page->submit_enroll_data();
-        $page->handle_subscription();
-    }
-    $page->print_view();
-}, 'packets_payment');
 // Diary Pages
 $router->map( 'GET', '/diary', function( $router, $db ) {
     $page = new Diary( $router );
@@ -237,9 +202,7 @@ $router->map( 'POST', '/danke', function($router, $db) {
     if($user->is_user_valid())
     {
         $uid = $user->get_user_id();
-        if($item === "packet")
-            $check = new CheckPaymentPacket($router, $db, $invoice);
-        else if($item === "course")
+        if($item === "course")
             $check = new CheckPaymentClass($router, $db, $invoice);
         else if($item === "vaucher")
             $check = new CheckPaymentVaucher($router, $db, $invoice);
@@ -280,9 +243,7 @@ $router->map( 'GET', '/danke', function( $router, $db ) {
     if($user->is_user_valid())
     {
         $uid = $user->get_user_id();
-        if($item === "packet")
-            $check = new CheckPaymentPacket($router, $db, $invoice);
-        else if($item === "course")
+        if($item === "course")
             $check = new CheckPaymentClass($router, $db, $invoice);
         else if($item === "vaucher")
             $check = new CheckPaymentVaucher($router, $db, $invoice);
@@ -317,9 +278,7 @@ $router->map( 'POST', '/check', function( $router, $db ) {
     $check = null;
     if($item !== Null)
     {
-        if($item === "packet")
-            $check = new CheckPaymentPacket($router, $db, $invoice);
-        else if($item === "course")
+        if($item === "course")
             $check = new CheckPaymentClass($router, $db, $invoice);
         else if($item === "vaucher")
             $check = new CheckPaymentVaucher($router, $db, $invoice);
