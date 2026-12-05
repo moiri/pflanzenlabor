@@ -3,7 +3,7 @@
     <div class="card mt-3">
         <div class="card-body">
             <div class="lead text-center">
-Pflanzenwissen - erfahren mit allen Sinnen
+Entdeckungsraum für Pflanzenwissen
             </div>
         </div>
     </div>
