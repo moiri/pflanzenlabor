@@ -64,6 +64,14 @@ a.navbar-logo:hover
 {
     background-image: url("../img/footer/hov_ig.png");
 }
+.footer-icon-pixelfed
+{
+    background-image: url("../img/footer/pixelfed.png");
+}
+.footer-icon-link:hover > .footer-icon-pixelfed
+{
+    background-image: url("../img/footer/hov_pixelfed.png");
+}
 .footer-icon-container
 {
     width: 64px;

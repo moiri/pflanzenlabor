@@ -25,6 +25,12 @@
                     <div class="footer-icon-container">
                         <?php $this->print_icon("contact", "Kontakt"); ?>
                     </div>
+                    <div class="footer-icon-container">
+                        <a href="https://pixelfed.ch/Pflanzenlabor" target="_blank" class="footer-icon-link text-dark">
+                            <div class="footer-icon footer-icon-pixelfed m-auto"></div>
+                            <div class="text-center"><small>Galerie</small></div>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
