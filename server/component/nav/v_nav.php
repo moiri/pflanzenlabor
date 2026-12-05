@@ -15,6 +15,9 @@
                     <a class="nav-link <?php echo $this->get_active_css( 'packets' ); ?>" href="<?php echo $this->router->generate( 'packets' ); ?>">Pflanzenp&auml;ckli</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link <?php echo $this->get_active_css( 'diary' ); ?>" href="<?php echo $this->router->generate( 'diary' ); ?>">Naturtagebuch</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link <?php echo $this->get_active_css( 'impressions' ); ?>" href="<?php echo $this->router->generate( 'impressions' ); ?>">Impressionen</a>
                 </li>
                 <li class="nav-item">

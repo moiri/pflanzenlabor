@@ -38,6 +38,7 @@ require_once "./server/component/packets/packets.php";
 require_once "./server/component/packets/artists_backlog.php";
 require_once "./server/component/packets_offer/packets_offer.php";
 require_once "./server/component/vauchers/vauchers.php";
+require_once "./server/component/diary/diary.php";
 
 /**
  * Helper function to show stacktrace also of wranings.
@@ -175,6 +176,11 @@ $router->map( 'POST', '/paeckli_bezahlung/[i:id]', function( $router, $db, $id )
     }
     $page->print_view();
 }, 'packets_payment');
+// Diary Pages
+$router->map( 'GET', '/diary', function( $router, $db ) {
+    $page = new Diary( $router );
+    $page->print_view();
+}, 'diary');
 // Vauchers Pages
 $router->map( 'GET', '/gutscheine', function( $router, $db ) {
     $page = new Vauchers( $router, $db );
