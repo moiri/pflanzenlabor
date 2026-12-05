@@ -1,8 +1,8 @@
 {
     "require": {
-        "altorouter/altorouter": "1.1.0",
+        "altorouter/altorouter": "2.0.3",
         "erusev/parsedown": "^1.8",
-        "phpmailer/phpmailer": "^7.1"
+        "phpmailer/phpmailer": "^7.2"
     },
     "config": {
         "vendor-dir": "server/vendor"

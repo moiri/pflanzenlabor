@@ -52,10 +52,10 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><a target="_blank" href="http://altorouter.com/">Altorouter</a></td>
-                        <td>1.2.0</td>
+                        <td><a target="_blank" href="https://dannyvankooten.github.io/AltoRouter/">Altorouter</a></td>
+                        <td>2.0.3</td>
                         <td><a target="_blank" href="https://tldrlegal.com/license/mit-license">MIT</a></td>
-                        <td><a target="_blank" href="http://altorouter.com/license.html">License Details</a></td>
+                        <td></td>
                     </tr>
                     <tr>
                         <td><a target="_blank" href="https://getbootstrap.com/">Bootstrap</a></td>
@@ -71,8 +71,14 @@
                     </tr>
                     <tr>
                         <td><a target="_blank" href="https://github.com/erusev/parsedown">Parsedown</a></td>
-                        <td>1.7.1</td>
+                        <td>1.8.0</td>
                         <td><a target="_blank" href="https://tldrlegal.com/license/mit-license">MIT</a></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td><a target="_blank" href="https://github.com/phpmailer/phpmailer">PHPMailer</a></td>
+                        <td>7.2.0</td>
+                        <td><a target="_blank" href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPL-2.1</a></td>
                         <td></td>
                     </tr>
                 </tbody>
