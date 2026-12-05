@@ -38,4 +38,8 @@ define ('SMTP_RECEIVER_ORDER_NAME', 'Pflanzenlabor');
 define ('NEWSLETTER_API_TOKEN', 'API_TOKEN');
 define ('NEWSLETTER_API_ENDPOINT', 'https://api.infomaniak.com');
 define ('NEWSLETTER_API_DOMAIN', 'mydomain.ch');
+
+/** The API information for customer management */
+define ('CUSTOMER_API_TOKEN', 'API_TOKEN');
+define ('CUSTOMER_API_ENDPOINT', 'https://api.sumup.com');
 ?>

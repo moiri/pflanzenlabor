@@ -30,8 +30,6 @@ class Thanks extends Page {
         if($this->payment_type !== PAYMENT_BILL) return;
         if($this->item_type === "course")
             require __DIR__ . '/v_course_bill.php';
-        else if($this->item_type === "packet")
-            require __DIR__ . '/v_packet_bill.php';
         else if($this->item_type === "vaucher")
             require __DIR__ . '/v_vaucher_bill.php';
     }
@@ -46,8 +44,6 @@ class Thanks extends Page {
     {
         if($this->item_type === "course")
             require __DIR__ . '/v_thanks_course.php';
-        else if($this->item_type === "packet")
-            require __DIR__ . '/v_thanks_packet.php';
         else if($this->item_type === "vaucher")
             require __DIR__ . '/v_thanks_vaucher.php';
     }

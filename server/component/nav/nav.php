@@ -34,24 +34,6 @@ class Nav
                     && $_SESSION['order_type'] === "course")
                 return $this->active_css;
         }
-        else if($route_name == "packets")
-        {
-            $id = $this->router->get_route_param( 'id' );
-            if( $id && ( $this->router->generate( 'packets_enroll',
-                    array( 'id' => $id ) ) == $uri ) )
-                return $this->active_css;
-            else if( $id && ( $this->router->generate( 'packets_payment',
-                    array( 'id' => $id ) ) == $uri ) )
-                return $this->active_css;
-            else if($uri == $this->router->generate("packets_offer"))
-                return $this->active_css;
-            else if($uri == $this->router->generate("packets_backlog"))
-                return $this->active_css;
-            else if($this->router->generate( 'thanks') == $uri
-                    && isset($_SESSION['order_type'])
-                    && $_SESSION['order_type'] === "packet")
-                return $this->active_css;
-        }
         else if($route_name == "vauchers")
         {
             $id = $this->router->get_route_param( 'id' );

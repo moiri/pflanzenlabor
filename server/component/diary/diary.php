@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../page.php';
 
 /**
- * Packets Component Class
+ * Diary Component Class
  */
 class Diary extends Page {
 
